@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0d13">
+  <title>DONATE LUNAR — магазин доната</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <header class="topbar glass">
+    <a class="brand" href="#"><span class="brand-mark">✦</span><span>DONATE <b>LUNAR</b></span></a>
+    <div class="top-actions"><button class="icon-btn" id="searchToggle" aria-label="Поиск">⌕</button><button class="gold-btn" id="authTop">Войти</button></div>
+  </header>
+
+  <main>
+    <section class="hero glass">
+      <div class="hero-tag">❄ ЗИМНИЙ СЕЗОН</div>
+      <h1>Подарки, которые<br><span class="gradient">радуют каждый день</span></h1>
+      <p>Звёзды, подписки и пополнение любимых игр — в одном месте.</p>
+      <button class="gold-btn hero-btn" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">Выбрать подарок <b>→</b></button>
+      <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+  </section>
+
+    <section class="section" id="popular">
+      <div class="section-head"><h2><span class="flame">♨</span> Популярное</h2><a href="#catalog">Все товары ›</a></div>
+      <div class="product-grid featured" id="featured"></div>
+    </section>
+
+    <section class="section" id="catalog">
+      <div class="section-head"><h2>Каталог</h2><span class="muted" id="catalogCount"></span></div>
+      <div class="search-row" id="searchRow"><input id="searchInput" placeholder="Поиск товара или категории…"></div>
+      <div class="category-row" id="categoryFilters"></div>
+      <div class="product-grid" id="products"></div>
+    </section>
+
+    <section class="section steam-section">
+      <div class="section-head"><h2>Пополнение Steam</h2><span class="muted">Быстрый заказ</span></div>
+      <div class="glass steam-box">
+        <label>Логин Steam<input id="steamLogin" placeholder="Логин, а не ник"></label>
+        <div class="steam-fields"><label>Сумма ($)<input id="steamAmount" type="number" min="1" max="206" value="5"></label><button class="gold-btn" id="steamAdd">Добавить в корзину</button></div>
+        <small>Стоимость рассчитывается по цене выбранного товара в каталоге. Если Steam-пополнение оформляется отдельно, укажи логин в комментарии к заказу.</small>
+      </div>
+    </section>
+  </main>
+
+  <nav class="dock glass">
+    <button class="dock-item active" data-target="top"><span>⌂</span>Главная</button>
+    <button class="dock-item" data-target="catalog"><span>▦</span>Каталог</button>
+    <button class="dock-item" id="ordersNav"><span>◇</span>Заказы</button>
+    <button class="dock-item" id="profileNav"><span>♙</span>Профиль</button>
+    <button class="dock-item cart-dock" id="cartNav"><span>🛒<i id="cartCount">0</i></span>Корзина</button>
+  </nav>
+
+  <div class="overlay" id="modalOverlay">
+    <section class="modal glass" id="modal">
+      <button class="close" id="modalClose">×</button><div id="modalContent"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="assets/script.js"></script>
+</body>
+</html>
