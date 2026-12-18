@@ -1,7 +1,7 @@
 /* DONATE LUNAR. Настройка Supabase — в CONFIG ниже. */
 const CONFIG = {
   supabaseUrl: "https://ovxsecrnpedernmepahx.supabase.co/rest/v1/",
-  supabaseAnonKey: "sb_secret_SGSd6jdaHBgEhjarZDC-dg_3JPcSioo",
+  supabaseAnonKey: "https://ovxsecrnpedernmepahx.supabase.co",
   telegram: "donategamelunar",
   paymentNumber: "77519013",
   paymentRecipient: "Оскар Ш",
